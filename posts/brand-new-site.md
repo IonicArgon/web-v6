@@ -28,4 +28,4 @@ Welcome to the brand new homepage of Marco Tan(gents).
 
 I'll leave you with this borzoi Concorde.
 
-![The snoot droops.](/media/posts/brand-new-site/borzoi.webp "The snoot droops.")
+![A Concorde supersonic passenger jet with the front replaced with the head of a borzoi.](/media/posts/brand-new-site/borzoi.webp "The snoot droops.")

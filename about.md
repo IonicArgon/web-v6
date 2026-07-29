@@ -108,7 +108,7 @@ wish in hindsight that I just built it myself but I didn't have much time then.
 - **CPU**: AMD Ryzen 7 5700X.
 - **GPU**: GIGABYTE RTX 4070 SUPER.
 - **RAM**: Kingston FURY Beast DDR4-3200, 32GB.
-- **Storage**: Kingston KC3000 1TB + some random 1TB WD Blue 2.5" SATA drive I had 
+- **Storage**: Kingston KC3000 1TB + some random 1TB WD Blue 2.5" SATA drive I had
   lying around.
 - **Cooling**: Some kind of Cooler Master AIO?
 - **Motherboard**: ASUS PRIME B550-PLUS AC-HES.

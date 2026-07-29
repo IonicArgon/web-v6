@@ -1,5 +1,9 @@
 import { feedPlugin } from "@11ty/eleventy-plugin-rss";
+import mdKatexModule from "@vscode/markdown-it-katex";
 import metadata from "./_data/metadata.js";
+
+// the katex plugin is CommonJS, so the function hangs off .default
+const mdKatex = mdKatexModule.default;
 
 // this turns ![alt](src "title") into a <figure> with a <figcaption>
 // built from the image title
@@ -35,6 +39,56 @@ function imageFigcaption(md) {
   });
 }
 
+// renders $inline$ and $$display$$ math with KaTeX at build time
+function mathTypesetting(md) {
+  md.use(mdKatex, { throwOnError: false });
+
+  for (const rule of ["math_block", "math_inline_block", "math_inline_bare_block"]) {
+    const render = md.renderer.rules[rule];
+    if (!render) continue;
+
+    md.renderer.rules[rule] = (...args) =>
+      `<div class="math-scroll" tabindex="0">${render(...args)}</div>`;
+  }
+}
+
+// removes KaTeX visual layer
+const KATEX_HTML_OPEN = "<span class=\"katex-html\" aria-hidden=\"true\">";
+
+function stripKatexHtml(html) {
+  if (typeof html !== "string" || !html.includes(KATEX_HTML_OPEN)) return html;
+
+  let out = "";
+  let cursor = 0;
+  let start;
+
+  while ((start = html.indexOf(KATEX_HTML_OPEN, cursor)) !== -1) {
+    let depth = 0;
+    let i = start;
+    let end = -1;
+
+    while (i < html.length) {
+      if (html.startsWith("<span", i)) {
+        depth++;
+        i += "<span".length;
+      } else if (html.startsWith("</span>", i)) {
+        depth--;
+        i += "</span>".length;
+        if (depth === 0) { end = i; break; }
+      } else {
+        i++;
+      }
+    }
+
+    if (end === -1) return html;
+
+    out += html.slice(cursor, start);
+    cursor = end;
+  }
+
+  return out + html.slice(cursor);
+}
+
 export default function (eleventyConfig) {
   // --- content ------------------------------------------------------------
   eleventyConfig.addPreprocessor("dontPublishDrafts", "*", (data, content) => {
@@ -51,6 +105,12 @@ export default function (eleventyConfig) {
   // --- passthrough --------------------------------------------------------
   eleventyConfig.addPassthroughCopy("media/**/*.{jpg,jpeg,png,webp,gif,mp4}");
   eleventyConfig.addPassthroughCopy("css");
+
+  // self-hosted KaTeX assets
+  eleventyConfig.addPassthroughCopy({
+    "node_modules/katex/dist/katex.min.css": "css/katex.min.css",
+    "node_modules/katex/dist/fonts/*.woff2": "css/fonts",
+  });
 
   // --- plugins ------------------------------------------------------------
   eleventyConfig.addPlugin(feedPlugin, {
@@ -69,6 +129,11 @@ export default function (eleventyConfig) {
         name: metadata.author.name,
       },
     },
+  });
+
+  const renderTransforms = eleventyConfig.getFilter("renderTransforms");
+  eleventyConfig.addFilter("renderTransforms", async function (content, ...args) {
+    return stripKatexHtml(await renderTransforms.call(this, content, ...args));
   });
 
   // --- filters ------------------------------------------------------------
@@ -92,6 +157,7 @@ export default function (eleventyConfig) {
 
   // --- markdown -----------------------------------------------------------
   eleventyConfig.amendLibrary("md", imageFigcaption);
+  eleventyConfig.amendLibrary("md", mathTypesetting);
 
   return {
     dir: {

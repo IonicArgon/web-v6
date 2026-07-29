@@ -338,6 +338,21 @@ main {
 }
 
 /* ==========================================================================
+   math
+   ========================================================================== */
+.math-scroll {
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding-bottom: 0.25em;
+}
+.math-scroll .katex-block { margin: 0; }
+.math-scroll:focus-visible {
+  outline: 2px solid var(--ink-soft);
+  outline-offset: 4px;
+}
+.katex { font-size: 1.1em; }
+
+/* ==========================================================================
    for tablet
    ========================================================================== */
 @media (min-width: 641px) and (max-width: 1024px) {
