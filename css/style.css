@@ -32,6 +32,7 @@
   /* --- colors for grid background + main content --- */
   --color-page-bg: white;
   --color-line: rgba(0, 0, 0, .15);
+  --color-line-back: rgba(0, 0, 0, .05); /* slightly softer for background */
 
   /* --- for drafts specifically --- */
   --color-draft-bg: #880808;
@@ -137,9 +138,9 @@ body::before {
   pointer-events: none;
   background-image:
     repeating-linear-gradient(var(--grid-angle),
-      transparent 0 var(--grid-gap), var(--color-line) var(--grid-gap) var(--grid-line)),
+      transparent 0 var(--grid-gap), var(--color-line-back) var(--grid-gap) var(--grid-line)),
     repeating-linear-gradient(calc(var(--grid-angle) * -1),
-      transparent 0 var(--grid-gap), var(--color-line) var(--grid-gap) var(--grid-line));
+      transparent 0 var(--grid-gap), var(--color-line-back) var(--grid-gap) var(--grid-line));
 }
 
 /* ==========================================================================

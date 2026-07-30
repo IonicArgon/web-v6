@@ -1,7 +1,7 @@
 ---
 title: ML Exploration - Beginnings, MLP
 description: The start of my ML exploration journey, starting with multilayer perceptrons.
-date: 2026-12-31
+date: 1970-01-01
 published: false
 math: true
 ---
@@ -84,7 +84,7 @@ Of course, the perceptron is quite limited.
 
 Not exactly that *useful* when we're trying to classify a set of hand-written
 digits between 0 to 9 (though I *guess* we could just check if a digit is 1 or
-not 1?), so we swap out the activation function for something non-linear. A common
+not 1?), so we swap out the activation function for something else. A common
 one used is the *rectified linear unit* (ReLU), which is defined by the function:
 
 {% raw %}
