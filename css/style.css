@@ -305,6 +305,35 @@ main {
 }
 
 /* ==========================================================================
+   album grid
+   ========================================================================== */
+
+.album-table {
+  border-collapse: collapse;
+  margin: 1.5em 0;
+}
+
+.album-table td {
+  padding: 0.75em 1em;
+  vertical-align: top;
+}
+
+.album-table td:first-child {
+  padding-left: 0;
+}
+
+.album-table figure {
+  margin: 0;
+  width: 150px;
+}
+
+.album-table img {
+  width: 150px;
+  height: 150px;
+  object-fit: cover;
+}
+
+/* ==========================================================================
    post navigation
    ========================================================================== */
 .post-nav {
