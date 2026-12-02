@@ -53,6 +53,15 @@ function mathTypesetting(md) {
   }
 }
 
+// wraps markdown tables in a scrollable container so wide tables don't
+// blow out the page width (raw HTML tables, like .album-table, are untouched)
+function tableScroll(md) {
+  md.renderer.rules.table_open = (tokens, idx, options, _env, self) =>
+    `<div class="table-scroll" tabindex="0">${self.renderToken(tokens, idx, options)}`;
+  md.renderer.rules.table_close = (tokens, idx, options, _env, self) =>
+    `${self.renderToken(tokens, idx, options)}</div>`;
+}
+
 // removes KaTeX visual layer
 const KATEX_HTML_OPEN = "<span class=\"katex-html\" aria-hidden=\"true\">";
 
@@ -164,6 +173,7 @@ export default function (eleventyConfig) {
   // --- markdown -----------------------------------------------------------
   eleventyConfig.amendLibrary("md", imageFigcaption);
   eleventyConfig.amendLibrary("md", mathTypesetting);
+  eleventyConfig.amendLibrary("md", tableScroll);
 
   return {
     dir: {

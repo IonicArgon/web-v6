@@ -391,6 +391,37 @@ main {
 .katex { font-size: 1.1em; }
 
 /* ==========================================================================
+   markdown tables (wrapped in .table-scroll by eleventy.config.js)
+   ========================================================================== */
+.table-scroll {
+  max-width: 100%;
+  overflow-x: auto;
+  margin: 0 0 1.5em;
+}
+.table-scroll:focus-visible {
+  outline: 2px solid var(--ink-soft);
+  outline-offset: 4px;
+}
+.table-scroll table {
+  border-collapse: collapse;
+  line-height: 1.5;
+}
+.table-scroll th,
+.table-scroll td {
+  padding: 0.45em 0.9em;
+  border: 1px solid var(--ink-faint);
+  text-align: left;
+  vertical-align: top;
+}
+.table-scroll th {
+  font-weight: 600;
+  background: var(--color-line-back);
+}
+.table-scroll tbody tr:nth-child(even) {
+  background: rgba(0, 0, 0, .02);
+}
+
+/* ==========================================================================
    code blocks (prism, tokyo night-ish)
    ========================================================================== */
 pre[class*="language-"] {
