@@ -361,12 +361,10 @@ the near future.
       </figure>
     </td>
     <td>
-      ...I started the second book of The Stormlight Archive after finishing the
-      first. I'm still reading it, maybe 80% of the way through so far? But I am
-      thoroughly invested in the story and the characters now. Plus, I've got a good
-      half-decade or more until the Apple TV show comes out, so I think I can catch
-      up quickly; really the limiting factor is the Brampton Library and how slow
-      it is for me to borrow the book.
+      ...picked up the second book of The Stormlight Archive after finishing the
+      first. Also a very thoroughly engaging story with a couple interesting twists
+      which challenge the character of the... characters in the book (not naming
+      specifics). I suppose I can say that "the plot thickens..."
     </td>
   </tr>
   <tr>

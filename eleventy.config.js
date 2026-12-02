@@ -1,4 +1,5 @@
 import { feedPlugin } from "@11ty/eleventy-plugin-rss";
+import syntaxHighlight from "@11ty/eleventy-plugin-syntaxhighlight";
 import mdKatexModule from "@vscode/markdown-it-katex";
 import metadata from "./_data/metadata.js";
 
@@ -131,7 +132,12 @@ export default function (eleventyConfig) {
     },
   });
 
-  const renderTransforms = eleventyConfig.getFilter("renderTransforms");
+  // build-time Prism highlighting for fenced code blocks
+  eleventyConfig.addPlugin(syntaxHighlight, {
+    preAttributes: { tabindex: 0 },
+  });
+
+  const renderTransforms =eleventyConfig.getFilter("renderTransforms");
   eleventyConfig.addFilter("renderTransforms", async function (content, ...args) {
     return stripKatexHtml(await renderTransforms.call(this, content, ...args));
   });

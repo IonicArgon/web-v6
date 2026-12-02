@@ -167,6 +167,14 @@ figcaption {
 }
 
 /* ==========================================================================
+   idk where else to put this
+   ========================================================================== */
+figure img {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* ==========================================================================
    header
    ========================================================================== */
 header {
@@ -381,6 +389,88 @@ main {
   outline-offset: 4px;
 }
 .katex { font-size: 1.1em; }
+
+/* ==========================================================================
+   code blocks (prism, tokyo night-ish)
+   ========================================================================== */
+pre[class*="language-"] {
+  --code-bg:          #1a1b26;
+  --code-fg:          #c0caf5;
+  --code-comment:     #565f89;
+  --code-keyword:     #bb9af7;
+  --code-string:      #9ece6a;
+  --code-number:      #ff9e64;
+  --code-function:    #7aa2f7;
+  --code-type:        #2ac3de;
+  --code-operator:    #89ddff;
+  --code-property:    #73daca;
+  --code-attr:        #e0af68;
+  --code-punctuation: #a9b1d6;
+  --code-scrollbar:   #414868;
+
+  --code-max-height: 32em;
+
+  margin: 0 0 1.5em;
+  padding: 1em 1.25em;
+  max-width: 100%;
+  max-height: var(--code-max-height);
+  overflow: auto;
+
+  background: var(--code-bg);
+  color: var(--code-fg);
+  border-radius: 4px;
+  scrollbar-color: var(--code-scrollbar) var(--code-bg);
+
+  font-family: var(--font-mono);
+  font-size: var(--size-sm);
+  line-height: 1.5;
+  tab-size: 4;
+  white-space: pre;
+}
+pre[class*="language-"]:focus-visible {
+  outline: 2px solid var(--ink-soft);
+  outline-offset: 2px;
+}
+pre[class*="language-"] code {
+  font: inherit;
+  color: inherit;
+  background: none;
+}
+
+.token.comment,
+.token.prolog,
+.token.doctype,
+.token.cdata         { color: var(--code-comment); font-style: italic; }
+.token.keyword,
+.token.important,
+.token.atrule,
+.token.selector      { color: var(--code-keyword); }
+.token.string,
+.token.char,
+.token.inserted      { color: var(--code-string); }
+.token.number,
+.token.boolean,
+.token.constant      { color: var(--code-number); }
+.token.function,
+.token.macro         { color: var(--code-function); }
+.token.class-name,
+.token.builtin,
+.token.namespace     { color: var(--code-type); }
+.token.operator,
+.token.entity,
+.token.url,
+.token.regex         { color: var(--code-operator); }
+.token.property,
+.token.tag,
+.token.symbol        { color: var(--code-property); }
+.token.attr-name,
+.token.attribute,
+.token.lifetime-annotation,
+.token.variable      { color: var(--code-attr); }
+.token.punctuation   { color: var(--code-punctuation); }
+.token.deleted       { color: #f7768e; }
+.token.bold          { font-weight: bold; }
+.token.italic        { font-style: italic; }
 
 /* ==========================================================================
    for tablet
